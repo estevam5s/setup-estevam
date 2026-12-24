@@ -1,0 +1,13 @@
+---
+import { HOMEPAGE_URL } from '../config'
+
+const today = new Date()
+---
+
+<footer class="text-zinc-500 p-4 text-center">
+  &copy; {today.getFullYear()}
+  <a href={HOMEPAGE_URL}>Estevam Souza</a>. Todos os direitos reservados.
+  <br />
+  Feito a partir do site de
+  <a href="https://www.craftz.dog/" target="_blank" rel="noopener">Takuya Matsuyama</a>.
+</footer>
