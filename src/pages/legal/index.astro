@@ -1,0 +1,5 @@
+---
+import Texto from '../../layouts/Texto.astro'
+import { indice, RESUMO } from '../../lib/legal.mjs'
+---
+<Texto titulo="Documentos legais" descricao={RESUMO} html={indice()} />

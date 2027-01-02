@@ -1,0 +1,63 @@
+---
+// Import the global.css file here so that it is included on
+// all pages through the use of the <BaseHead /> component.
+import '../styles/global.css'
+
+export interface Props {
+  title: string
+  description: string
+  image?: string
+  oculta?: boolean
+}
+
+const { title, description, image = '/cover.jpg', oculta = false } = Astro.props
+const canonica = new URL(Astro.url.pathname, Astro.site)
+const foto = new URL(image, Astro.site)
+const dados = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonica.href, inLanguage: 'pt-BR', author: { '@type': 'Person', name: 'Estevam Souza', url: 'https://www.estevamsouza.com.br' } }
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/svg+xml" href="/icone.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="description" content={description} />
+{oculta ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonica} />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Setup de Estevam Souza" />
+<meta property="og:url" content={canonica} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={foto} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonica} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={foto} />
+
+{!oculta && <script is:inline type="application/ld+json" set:html={JSON.stringify(dados).replace(/</g, "\\u003c")} />}
+
+<script is:inline>
+  const theme = (() => {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+      return localStorage.getItem('theme')
+    }
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark'
+    }
+    return 'light'
+  })()
+
+  if (theme === 'light') {
+    document.documentElement.classList.remove('dark')
+  } else {
+    document.documentElement.classList.add('dark')
+  }
+</script>

@@ -1,0 +1,11 @@
+---
+import CategoryPosts from '../../layouts/CategoryPosts.astro'
+import { categorias, paginas } from '../../lib/paginas'
+
+const todas = await paginas()
+const atual = categorias(todas).find(c => c.slug === Astro.params.id || c.nome.toLowerCase() === Astro.params.id)
+if (!atual) return Astro.rewrite('/404')
+const posts = todas.filter(p => p.tags.some(t => t.toLowerCase() === atual.nome.toLowerCase()))
+---
+
+<CategoryPosts category={atual.nome} posts={posts} />

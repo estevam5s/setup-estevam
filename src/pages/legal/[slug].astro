@@ -1,0 +1,8 @@
+---
+import Texto from '../../layouts/Texto.astro'
+import { corpo, docLegal } from '../../lib/legal.mjs'
+
+const d = docLegal(Astro.params.slug)
+if (!d) return Astro.rewrite('/404')
+---
+<Texto titulo={d.titulo} descricao={d.resumo} html={await corpo(d)} />

@@ -1,0 +1,32 @@
+{
+  "name": "setup-estevam",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "reserva": "node scripts/reserva.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "latest",
+    "@astrojs/vercel": "latest",
+    "@headlessui/react": "^2.2.0",
+    "astro": "latest",
+    "autoprefixer": "^10.4.20",
+    "marked": "latest",
+    "postcss": "^8.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.4.0",
+    "sanitize-html": "2.19.0",
+    "shiki": "latest",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0"
+  }
+}

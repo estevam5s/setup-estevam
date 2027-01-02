@@ -1,0 +1,39 @@
+---
+import BaseHead from '../components/BaseHead.astro'
+import Body from '../components/Body.astro'
+import Breadcrumb from '../components/Breadcrumb.astro'
+import Content from '../components/Content.astro'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Masthead from '../components/Masthead.astro'
+import Lista from '../components/Lista.astro'
+import type { Pagina } from '../lib/paginas'
+import { SITE_DESCRIPTION, SITE_TITLE } from '../config'
+
+export interface Props {
+  category: string
+  posts: Pagina[]
+}
+
+const { category, posts } = Astro.props
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <BaseHead title={category + ` / ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+  </head>
+  <Body>
+    <Header title={SITE_TITLE} />
+    <main class="pt-[56px]">
+      <Masthead />
+      <Content>
+        <Breadcrumb>{category}</Breadcrumb>
+        <section>
+          <Lista paginas={posts} />
+        </section>
+      </Content>
+    </main>
+    <Footer />
+  </Body>
+</html>

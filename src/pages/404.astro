@@ -1,0 +1,13 @@
+---
+import Texto from '../layouts/Texto.astro'
+import { perdida } from '../lib/legal.mjs'
+
+const html = perdida([
+  ['/', 'Setup', 'Todos os equipamentos e programas'],
+  ['https://www.estevamsouza.com.br', 'Site principal', 'Quem é Estevam Souza e o que ele faz'],
+  ['https://blog-estevam.vercel.app', 'Blog', 'Postagens sobre desenvolvimento, dados e segurança'],
+  ['/legal', 'Documentos', 'Termos, privacidade e segurança'],
+])
+---
+
+<Texto titulo="Página não encontrada" descricao="Este endereço não existe." html={html} oculta />
